@@ -4,7 +4,6 @@ import { EnhancedRoverState } from '../../hooks/useEnhancedRoverState';
 
 interface Props {
   state: EnhancedRoverState;
-  onConfidenceChange: (threshold: number) => void;
   onNavigateToDetection?: (detectionId: string) => void;
 }
 
@@ -18,7 +17,7 @@ interface DetectionBox {
   color: string;
 }
 
-export function AIVisionDashboard({ state, onConfidenceChange, onNavigateToDetection }: Props) {
+export function AIVisionDashboard({ state, onNavigateToDetection }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [confidenceThreshold, setConfidenceThreshold] = useState(80);
   const [showBoundingBoxes, setShowBoundingBoxes] = useState(true);
@@ -113,7 +112,6 @@ export function AIVisionDashboard({ state, onConfidenceChange, onNavigateToDetec
 
   const handleConfidenceChange = (value: number) => {
     setConfidenceThreshold(value);
-    onConfidenceChange(value);
   };
 
   return (

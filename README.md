@@ -44,6 +44,12 @@ src/
       ui/
 ```
 
+## Documentation
+
+- `README.md`: project overview, setup, and Android workflow
+- `SYSTEM_ARCHITECTURE.md`: high-level UI and state architecture
+- `ATTRIBUTIONS.md`: third-party attribution notes
+
 ## Getting Started
 
 Install dependencies:
@@ -63,6 +69,35 @@ Build for production:
 ```bash
 npm run build
 ```
+
+## Run In Android Studio
+
+This project is already connected to Capacitor Android, so you can preview it in the Android emulator like a mobile app.
+
+Prepare and sync the Android project:
+
+```bash
+npm run android:sync:open
+```
+
+Or do it in two steps:
+
+```bash
+npm run cap:sync
+npm run android:open
+```
+
+Then in Android Studio:
+
+1. Wait for Gradle Sync to finish
+2. Select an emulator or create one in Device Manager
+3. Click `Run`
+
+Important:
+
+- After any UI/code change in the web app, run `npm run cap:sync` again before launching from Android Studio
+- Open the generated Android project from `android/`
+- The Android app is a Capacitor container around the current web UI, so it behaves like an app in the emulator without rewriting the interface in native Android code
 
 ## Notes
 

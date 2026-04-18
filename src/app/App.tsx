@@ -69,8 +69,8 @@ export default function App() {
   const hasWarnings = state.lowBatteryWarning || state.isThrottling || criticalAlerts > 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white">
-      <div className="mx-auto flex min-h-screen max-w-md flex-col">
+    <div className="h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white">
+      <div className="mx-auto flex h-full min-h-0 max-w-md flex-col">
         <header className="sticky top-0 z-20 border-b border-slate-700 bg-slate-900/95 px-4 py-3 backdrop-blur">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -160,7 +160,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto">
+        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y">
           {activeTab === 'mission' && (
             <div>
               {!missionDeployed && (
@@ -193,7 +193,7 @@ export default function App() {
           )}
 
           {activeTab === 'ai-vision' && (
-            <AIVisionDashboard state={state} onConfidenceChange={() => {}} onNavigateToDetection={handleNavigateToDetection} />
+            <AIVisionDashboard state={state} onNavigateToDetection={handleNavigateToDetection} />
           )}
 
           {activeTab === 'diagnostics' && <DiagnosticsDashboard state={state} />}
